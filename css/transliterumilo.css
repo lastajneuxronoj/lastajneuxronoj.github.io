@@ -1,0 +1,602 @@
+/* ==========================================
+   TRANSLITERUMILO EO–SHAW
+   ========================================== */
+
+
+/* ------------------------------------------
+   1. VARIABLES Y CONTENEDOR
+   ------------------------------------------ */
+
+#transliterumilo_app {
+  /* Colores: modo claro */
+  --trans-bg: #EAE6DF;
+  --trans-border: #DFD0B8;
+  --trans-text: #222831;
+  --trans-muted: #68645D;
+  --trans-accent: #948979;
+  --trans-input-bg: #F4F1EC;
+  --trans-control-bg: #F4F1EC;
+
+  /* Tipografías */
+  --trans-font-sans: "Inter Alia", sans-serif;
+  --trans-font-serif: "Doolittle Garamond", serif;
+
+  /* Interfaz */
+  font-family: var(--font-ui, "Hubot Sans", sans-serif);
+  color: var(--trans-text);
+
+  /* Apariencia */
+  background: var(--trans-bg);
+  border: 1px solid var(--trans-border);
+  border-radius: 10px;
+
+  /* Espaciado */
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 2rem 0;
+
+  box-sizing: border-box;
+}
+
+
+/* ------------------------------------------
+   2. ESTILOS GENERALES
+   ------------------------------------------ */
+
+#transliterumilo_app *,
+#transliterumilo_app *::before,
+#transliterumilo_app *::after {
+  box-sizing: border-box;
+}
+
+#transliterumilo_app button,
+#transliterumilo_app label,
+#transliterumilo_app legend,
+#transliterumilo_app p,
+#transliterumilo_app h2,
+#transliterumilo_app span {
+  font-family: var(--font-ui, "Hubot Sans", sans-serif);
+}
+
+#transliterumilo_app button {
+  cursor: pointer;
+}
+
+
+/* ------------------------------------------
+   3. ENCABEZADO
+   ------------------------------------------ */
+
+#transliterumilo_app .transliterumilo-header {
+  margin-bottom: 1.5rem;
+}
+
+#transliterumilo_app .transliterumilo-header h2 {
+  margin: 0 0 0.4rem;
+
+  color: var(--trans-text);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.3;
+}
+
+#transliterumilo_app .transliterumilo-header p {
+  margin: 0;
+
+  color: var(--trans-muted);
+  font-size: 0.95rem;
+}
+
+
+/* ------------------------------------------
+   4. CONTROLES PRINCIPALES
+   Tipografía + dirección
+   ------------------------------------------ */
+
+#transliterumilo_app .transliterumilo-kontroloj {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+
+/* ------------------------------------------
+   5. PANEL DE TIPOGRAFÍA
+   ------------------------------------------ */
+
+#transliterumilo_app .transliterumilo-tipografio {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0.7rem 1.1rem;
+
+  background: var(--trans-control-bg);
+  border: 1px solid var(--trans-border);
+  border-radius: 7px;
+}
+
+#transliterumilo_app .transliterumilo-tipografio {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--trans-border);
+  border-radius: 5px;
+}
+
+#transliterumilo_app .transliterumilo-tipografio legend {
+  padding: 0 0.35rem;
+  color: var(--trans-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Filas de controles */
+
+#transliterumilo_app .transliterumilo-tipografio-font,
+#transliterumilo_app .transliterumilo-tipografio-grandeco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+
+/* Etiquetas de los controles */
+
+#transliterumilo_app .transliterumilo-kontrol-titolo {
+  color: var(--trans-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+
+/* Grupos de botones */
+
+#transliterumilo_app .transliterumilo-font-opcioj,
+#transliterumilo_app .transliterumilo-grandeco-opcioj {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+
+/* Botones tipográficos */
+
+#transliterumilo_app button {
+  min-height: 2.5rem;
+  padding: 0.2rem 0.8rem;
+
+  color: var(--trans-text);
+  background: var(--trans-control-bg);
+
+  border: 1px solid var(--trans-border);
+  border-radius: 5px;
+
+  font: inherit;
+  font-size: 0.9rem;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.1s;
+}
+
+#transliterumilo_app .transliterumilo-tipografio button:hover:not(:disabled) {
+  background: var(--trans-border);
+}
+
+#transliterumilo_app .transliterumilo-tipografio button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+
+/* Fuente seleccionada */
+
+#transliterumilo_app .transliterumilo-font-btn.aktiva {
+  color: #F4F1EC;
+  background: #393E46;
+  border-color: #393E46;
+}
+
+#transliterumilo_app .transliterumilo-font-btn.aktiva:hover {
+  background: #393E46;
+}
+
+
+/* Indicador de tamaño */
+
+#transliterumilo_app .transliterumilo-grandeco-opcioj span {
+  min-width: 3.5rem;
+
+  color: var(--trans-text);
+  text-align: center;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Botones deshabilitados */
+
+#transliterumilo_app .transliterumilo-tipografio button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* ------------------------------------------
+   6. PANEL DE DIRECCIÓN
+   ------------------------------------------ */
+
+#transliterumilo_app .transliterumilo-direkto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+
+  background: var(--trans-control-bg);
+  border: 1px solid var(--trans-border);
+  border-radius: 7px;
+}
+
+
+/* Título */
+
+#transliterumilo_app .transliterumilo-direkto legend {
+  width: auto;
+  padding: 0 0.35rem;
+  margin-bottom: 0.15rem;
+
+  color: var(--trans-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+
+/* Opciones de dirección */
+
+#transliterumilo_app .transliterumilo-direkto label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  min-height: 2.75rem;
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+
+  color: var(--trans-text);
+  background: var(--trans-input-bg);
+
+  border: 1px solid var(--trans-border);
+  border-radius: 6px;
+
+  font-size: 0.95rem;
+  cursor: pointer;
+
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#transliterumilo_app .transliterumilo-direkto label:hover {
+  background: var(--trans-border);
+}
+
+
+/* Radio buttons */
+
+#transliterumilo_app input[type="radio"] {
+  accent-color: var(--trans-accent);
+}
+
+
+/* ------------------------------------------
+   7. CAMPOS DE TEXTO
+   ------------------------------------------ */
+
+#transliterumilo_app .transliterumilo-enigo,
+#transliterumilo_app .transliterumilo-eligo {
+  margin-bottom: 1.25rem;
+}
+
+
+/* Etiquetas */
+
+#transliterumilo_app .transliterumilo-label {
+  display: block;
+  margin-bottom: 0.5rem;
+
+  color: var(--trans-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+
+/* Textareas */
+
+#transliterumilo_app textarea {
+  display: block;
+  width: 100%;
+  min-height: 10rem;
+
+  padding: 0.9rem 1rem;
+
+  color: var(--trans-text);
+  background: var(--trans-input-bg);
+
+  border: 1px solid var(--trans-border);
+  border-radius: 7px;
+
+  font-family: var(--trans-font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+
+  resize: vertical;
+
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+/* Foco */
+
+#transliterumilo_app textarea:focus {
+  outline: none;
+  border-color: var(--trans-accent);
+
+  box-shadow: 0 0 0 3px rgba(148, 137, 121, 0.18);
+}
+
+
+/* Campo de salida */
+
+#transliterumilo_app textarea[readonly] {
+  background: rgba(244, 241, 236, 0.65);
+}
+
+
+/* ------------------------------------------
+   8. AVISO
+   ------------------------------------------ */
+
+#transliterumilo_app .transliterumilo-averto {
+  margin: 0.5rem 0 0;
+
+  color: var(--trans-muted);
+  font-size: 0.85rem;
+}
+
+
+/* ------------------------------------------
+   9. CARACTERES ESPECIALES
+   ------------------------------------------ */
+
+#transliterumilo_app .transliterumilo-literoj {
+  margin: 0.75rem 0 1.5rem;
+}
+
+
+/* Título */
+
+#transliterumilo_app .transliterumilo-literoj-titolo {
+  display: block;
+  margin-bottom: 0.5rem;
+
+  color: var(--trans-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+
+/* Contenedor de botones */
+
+#transliterumilo_app .transliterumilo-literoj-butonoj {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+
+/* Botones */
+
+#transliterumilo_app button[data-litero] {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+
+  padding: 0.4rem 0.7rem;
+
+  color: var(--trans-text);
+  background: var(--trans-control-bg);
+
+  border: 1px solid var(--trans-border);
+  border-radius: 6px;
+
+  font: inherit;
+
+  transition: background 0.2s, transform 0.1s;
+}
+
+#transliterumilo_app button[data-litero]:hover {
+  background: var(--trans-border);
+}
+
+#transliterumilo_app button[data-litero]:active {
+  transform: scale(0.96);
+}
+
+
+/* ------------------------------------------
+   10. ESTADOS DE FOCO
+   ------------------------------------------ */
+
+#transliterumilo_app button:focus-visible,
+#transliterumilo_app input:focus-visible {
+  outline: 2px solid var(--trans-accent);
+  outline-offset: 3px;
+}
+
+
+#transliterumilo_app .transliterumilo-enigo-agoj,
+#transliterumilo_app .transliterumilo-eligo-agoj {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+#transliterumilo_app #transliterumilo-karakterkalkulo,
+#transliterumilo_app #transliterumilo-kopio-stato {
+  font-size: 0.85rem;
+  color: var(--trans-muted);
+}
+
+#transliterumilo_app button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------
+   11. MENSAJE DE CARGA
+   ------------------------------------------ */
+
+#transliterumilo_app .transliterumilo-loading {
+  color: var(--trans-muted);
+  font-style: italic;
+}
+
+
+/* ------------------------------------------
+   12. RESPONSIVE
+   ------------------------------------------ */
+
+/* Pantallas medianas y pequeñas */
+
+@media (max-width: 800px) {
+  #transliterumilo_app .transliterumilo-kontroloj {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Móviles */
+
+@media (max-width: 600px) {
+  #transliterumilo_app {
+    padding: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  #transliterumilo_app .transliterumilo-tipografio-font,
+  #transliterumilo_app .transliterumilo-tipografio-grandeco {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  #transliterumilo_app .transliterumilo-font-opcioj,
+  #transliterumilo_app .transliterumilo-grandeco-opcioj {
+    justify-content: flex-start;
+  }
+
+  #transliterumilo_app .transliterumilo-direkto label {
+    width: 100%;
+  }
+
+  #transliterumilo_app textarea {
+    min-height: 8rem;
+  }
+}
+
+
+/* ------------------------------------------
+   13. MODO OSCURO
+   Lastaj Neŭronoj
+   ------------------------------------------ */
+
+body.dark #transliterumilo_app {
+  --trans-bg: #252A31;
+  --trans-border: #454B54;
+  --trans-text: #EAE6DF;
+  --trans-muted: #B4AEA4;
+  --trans-accent: #C0B19A;
+  --trans-input-bg: #1D2228;
+  --trans-control-bg: #303640;
+}
+
+
+/* Paneles */
+
+body.dark #transliterumilo_app .transliterumilo-tipografio,
+body.dark #transliterumilo_app .transliterumilo-direkto {
+  background: var(--trans-control-bg);
+  border-color: var(--trans-border);
+}
+
+
+/* Campos de texto */
+
+body.dark #transliterumilo_app textarea {
+  color: var(--trans-text);
+  background: var(--trans-input-bg);
+  border-color: var(--trans-border);
+}
+
+body.dark #transliterumilo_app textarea[readonly] {
+  background: #282E36;
+}
+
+
+/* Botones tipográficos */
+
+body.dark #transliterumilo_app .transliterumilo-tipografio button {
+  color: var(--trans-text);
+  background: var(--trans-control-bg);
+  border-color: var(--trans-border);
+}
+
+body.dark #transliterumilo_app .transliterumilo-tipografio button:hover:not(:disabled) {
+  background: #454B54;
+}
+
+
+/* Fuente activa */
+
+body.dark #transliterumilo_app .transliterumilo-font-btn.aktiva,
+body.dark #transliterumilo_app .transliterumilo-font-btn.aktiva:hover {
+  color: #1D2228;
+  background: var(--trans-accent);
+  border-color: var(--trans-accent);
+}
+
+
+/* Dirección */
+
+body.dark #transliterumilo_app .transliterumilo-direkto label {
+  color: var(--trans-text);
+  background: var(--trans-control-bg);
+  border-color: var(--trans-border);
+}
+
+body.dark #transliterumilo_app .transliterumilo-direkto label:hover {
+  background: #454B54;
+}
+
+
+/* Caracteres especiales */
+
+body.dark #transliterumilo_app button[data-litero] {
+  color: var(--trans-text);
+  background: var(--trans-control-bg);
+  border-color: var(--trans-border);
+}
+
+body.dark #transliterumilo_app button[data-litero]:hover {
+  background: #454B54;
+}
