@@ -10,7 +10,7 @@
 	<header class="transliterumilo-header">
 		<h2>Transliterumilo EO–Shaw (v2)</h2>
 		<p>
-			Transliteru inter la esperantlatina kaj la ŝava alfabetoj.
+			Transliteru inter la esperantlatina kaj la ŝava alfabetoj. Ĉi tiu ilo uzas la varion de Starling.
 		</p>
 	</header>
 
