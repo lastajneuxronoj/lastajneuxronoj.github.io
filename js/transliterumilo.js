@@ -110,6 +110,35 @@
 			</button>
 		</fieldset>
 
+		<fieldset class="transliterumilo-propraj-nomoj">
+			<legend>
+				<span>Propraj nomoj kaj sigloj</span>
+				<button
+					type="button"
+					id="transliterumilo-propraj-nomoj-baskuligi"
+					aria-controls="transliterumilo-propraj-nomoj-enhavo"
+					aria-expanded="true"
+					aria-label="Malgrandigi la liston de propraj nomoj kaj sigloj"
+					title="Malgrandigi la liston"
+				>
+					<span class="transliterumilo-chevron" aria-hidden="true"></span>
+				</button>
+			</legend>
+
+			<div id="transliterumilo-propraj-nomoj-enhavo">
+				<label for="transliterumilo-propraj-nomoj">
+					Unu nomon aŭ siglon por linio. La transliterilo uzos ĉi tiun liston por rekoni proprajn nomojn kaj siglojn, eĉ ĉe la komenco de frazo, kaj por konservi ilian ĝustan majuskligon dum transliterado. Tio estas aparte utila ĉe longaj tekstoj. La majuskloj de la ceteraj vortoj estos aŭtomate detektitaj.
+				</label>
+
+				<textarea
+					id="transliterumilo-propraj-nomoj"
+					rows="5"
+					spellcheck="false"
+					placeholder="Tomĉjo&#10;Lastaj Neŭronoj&#10;ONU"
+				></textarea>
+			</div>
+		</fieldset>
+
 	</div>
 
 	<div class="transliterumilo-enigo">
@@ -302,6 +331,73 @@
 		"#transliterumilo-kopio-stato"
 	);
 
+	const properNamesInput = container.querySelector(
+		"#transliterumilo-propraj-nomoj"
+	);
+
+	const properNamesContent = container.querySelector(
+		"#transliterumilo-propraj-nomoj-enhavo"
+	);
+
+	const properNamesToggle = container.querySelector(
+		"#transliterumilo-propraj-nomoj-baskuligi"
+	);
+
+	function agordiProprajnNomojnFalditaj(faldita) {
+		properNamesContent.hidden = faldita;
+		properNamesToggle.dataset.faldita = String(faldita);
+		properNamesToggle.setAttribute("aria-expanded", String(!faldita));
+		properNamesToggle.setAttribute(
+			"aria-label",
+			faldita
+				? "Restarigi la liston de propraj nomoj kaj sigloj"
+				: "Malgrandigi la liston de propraj nomoj kaj sigloj"
+		);
+		properNamesToggle.title = faldita
+			? "Restarigi la liston"
+			: "Malgrandigi la liston";
+	}
+
+	properNamesToggle.addEventListener("click", () => {
+		agordiProprajnNomojnFalditaj(!properNamesContent.hidden);
+	});
+
+	const properNamesStorageKey = "transliterumilo-propraj-nomoj";
+	const esperantoWord = "A-Za-zĈĤĜĴŜŬĉĥĝĵŝŭ";
+	const esperantoWordPattern = new RegExp(`[${esperantoWord}]+`, "gu");
+
+	function ŝargiProprajnNomojn() {
+		try {
+			properNamesInput.value = localStorage.getItem(properNamesStorageKey) || "";
+		} catch (error) {
+			// La transliterumilo restas uzebla kiam localStorage ne haveblas.
+			properNamesInput.value = "";
+		}
+	}
+
+	function konserviProprajnNomojn() {
+		try {
+			localStorage.setItem(properNamesStorageKey, properNamesInput.value);
+		} catch (error) {
+			// La listo restas aktiva dum la nuna sesio.
+		}
+	}
+
+	function eskapiRegulesprimon(teksto) {
+		return teksto.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+	}
+
+	function akiriProprajnNomojn() {
+		return properNamesInput.value
+			.split(/\r?\n/u)
+			.map(nomo => nomo.trim())
+			.filter(nomo => new RegExp(`^[${esperantoWord}]+(?:\\s+[${esperantoWord}]+)*$`, "u").test(nomo))
+			.filter((nomo, indekso, nomoj) =>
+				nomoj.findIndex(alia => alia.toLocaleLowerCase() === nomo.toLocaleLowerCase()) === indekso
+			)
+			.sort((unua, dua) => dua.length - unua.length);
+	}
+
 	// Kalkuli la signojn de la originala teksto
 	function ĝisdatigiKarakterkalkulon() {
 		const count = Array.from(input.value).length;
@@ -321,24 +417,24 @@
 
 	// Inversigi la transliteruman direkton
 	swapButton.addEventListener("click", () => {
-	
+
 	  // Kopii la rezulton en la originalan tekston
 	  input.value = result.value;
-	
+
 	  // Ŝanĝi la direkton
 	  const aktuala = container.querySelector(
 	    'input[name="transliterumilo-direkto"]:checked'
 	  );
-  
+
 	  const novaValoro = aktuala.value === "eo" ? "shaw" : "eo";
-  
+
 	  container.querySelector(
 	    `input[name="transliterumilo-direkto"][value="${novaValoro}"]`
 	  ).checked = true;
-  
+
 	  // Ĝisdatigi la transliterumadon
 	  ĝisdatigiTransliterumon();
-  
+
 	});
 
 	// Kopii la transliterumitan tekston
@@ -372,11 +468,118 @@
 		}
 	});
 
+
+	// ==========================================
+	// DETEKTI FRAZKOMENCOJN KAJ MAJUSKLOJN
+	// ==========================================
+
+	function estasKomencoDeFrazo(teksto, pozicio) {
+		const antaua = teksto.slice(0, pozicio);
+
+		// Komenco de teksto
+		if (!antaua.trim()) return true;
+
+		// Nova linio aŭ alineo
+		if (/\r?\n\s*$/u.test(antaua)) return true;
+
+		// Post frazfinaj signoj
+		return /[.!?…]["'’”»)\]}]*\s*$/u.test(antaua);
+	}
+
+	function aldoniListajnPunktomezojn(teksto) {
+		return akiriProprajnNomojn().reduce((rezulto, nomo) => {
+			const vortoj = nomo.split(/\s+/u).map(eskapiRegulesprimon);
+			const modelo = vortoj.join("\\s+");
+			const esprimo = new RegExp(
+				`(^|[^${esperantoWord}·])(${modelo})(?=$|[^${esperantoWord}])`,
+				"giu"
+			);
+
+			return rezulto.replace(esprimo, (tuta, prefikso, trovita) =>
+				`${prefikso}${trovita.replace(esperantoWordPattern, vorto => `·${vorto}`)}`
+			);
+		}, teksto);
+	}
+
+	// Aldoni aŭtomatan mezpunkton antaŭ propraj nomoj
+	function aldoniAŭtomatajnPunktomezojn(teksto) {
+		const kunListajNomoj = aldoniListajnPunktomezojn(teksto);
+
+		return kunListajNomoj.replace(
+			/(·?)([A-Za-zĈĤĜĴŜŬĉĥĝĵŝŭ]+)/gu,
+			(tuta, markilo, vorto, pozicio) => {
+
+				// Respekti permane enmetitan mezpunkton
+				if (markilo) return tuta;
+
+				// Nur vortoj komenciĝantaj per majusklo
+				if (vorto[0] === vorto[0].toLowerCase()) {
+					return tuta;
+				}
+
+				// Mallongaj majusklaj sigloj restas rekoneblaj eĉ ĉe frazkomenco.
+				const estasSiglo = vorto.length > 1 && vorto === vorto.toUpperCase();
+
+				// Ne marki ordinaran majusklon ĉe frazkomenco.
+				if (!estasSiglo && estasKomencoDeFrazo(kunListajNomoj, pozicio)) {
+					return tuta;
+				}
+
+				return `·${vorto}`;
+			}
+		);
+	}
+
+	function restarigiListajnNomojn(teksto) {
+		return akiriProprajnNomojn().reduce((rezulto, nomo) => {
+			const vortoj = nomo.split(/\s+/u).map(eskapiRegulesprimon);
+			const modelo = `·${vortoj[0]}${vortoj.slice(1).map(vorto => `\\s+·?${vorto}`).join("")}`;
+			const esprimo = new RegExp(
+				`(^|[^${esperantoWord}])(${modelo})(?=$|[^${esperantoWord}])`,
+				"giu"
+			);
+
+			return rezulto.replace(esprimo, (tuta, prefikso) => `${prefikso}${nomo}`);
+		}, teksto);
+	}
+
+	// Restarigi majusklojn el la ŝava alfabeto
+	function restarigiMajusklojn(teksto) {
+		const kunListajNomoj = restarigiListajnNomojn(teksto);
+
+		return kunListajNomoj.replace(
+			/(·?)([a-zĉĥĝĵŝŭ]+)/gu,
+			(tuta, markilo, vorto, pozicio) => {
+
+				// Majuskligi ĉe mezpunkto aŭ frazkomenco
+				if (
+					!markilo &&
+					!estasKomencoDeFrazo(kunListajNomoj, pozicio)
+				) {
+					return tuta;
+				}
+
+				return vorto[0].toUpperCase() + vorto.slice(1);
+			}
+		);
+	}
+
+	ŝargiProprajnNomojn();
+	properNamesInput.addEventListener("input", () => {
+		konserviProprajnNomojn();
+		ĝisdatigiTransliterumon();
+	});
+
+
 	// ==========================================
 	// TRANSLITERUMADO EO → ŜAVA
 	// ==========================================
 
 	var transliterumi_EO = function(InputText) {
+
+    InputText = aldoniAŭtomatajnPunktomezojn(InputText);
+
+    InputText = InputText
 
 		InputText = InputText
 			.replace(/\u0061/g, '𐑨') // a
@@ -485,7 +688,10 @@
 			.replace(/\u{10470}/gu, 'i') // i 𐑰
 			.replace(/\u{1045E}/gu, 'dz'); // dz 𐑔
 
-		result.value = InputText;
+			// Restarigi aŭtomate la majusklojn
+			InputText = restarigiMajusklojn(InputText);
+
+			result.value = InputText;
 	};
 
 	// ==========================================

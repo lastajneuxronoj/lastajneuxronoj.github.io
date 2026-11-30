@@ -119,6 +119,61 @@
   border-radius: 7px;
 }
 
+#transliterumilo_app .transliterumilo-propraj-nomoj {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 0.7rem 1.1rem;
+  background: var(--trans-control-bg);
+  border: 1px solid var(--trans-border);
+  border-radius: 7px;
+}
+
+#transliterumilo_app .transliterumilo-propraj-nomoj legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.35rem;
+  color: var(--trans-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+#transliterumilo_app #transliterumilo-propraj-nomoj-baskuligi {
+  display: inline-grid;
+  width: 1.7rem;
+  min-width: 1.7rem;
+  min-height: 1.7rem;
+  padding: 0;
+  place-items: center;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+#transliterumilo_app .transliterumilo-chevron {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(225deg);
+  transition: transform 0.2s ease;
+}
+
+#transliterumilo_app #transliterumilo-propraj-nomoj-baskuligi[data-faldita="true"] .transliterumilo-chevron {
+  transform: rotate(45deg);
+}
+
+#transliterumilo_app .transliterumilo-propraj-nomoj label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--trans-muted);
+  font-size: 0.85rem;
+}
+
+#transliterumilo_app .transliterumilo-propraj-nomoj textarea {
+  min-height: 7rem;
+}
+
 #transliterumilo_app .transliterumilo-tipografio {
   min-width: 0;
   margin: 0;
@@ -534,7 +589,8 @@ body.dark #transliterumilo_app {
 /* Paneles */
 
 body.dark #transliterumilo_app .transliterumilo-tipografio,
-body.dark #transliterumilo_app .transliterumilo-direkto {
+body.dark #transliterumilo_app .transliterumilo-direkto,
+body.dark #transliterumilo_app .transliterumilo-propraj-nomoj {
   background: var(--trans-control-bg);
   border-color: var(--trans-border);
 }

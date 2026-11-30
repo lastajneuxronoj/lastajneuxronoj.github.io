@@ -11,4 +11,6 @@ Esperanto skribita per la ŝava alfabeto (kaj inverse).
 <script src="/js/transliterumilo.js" defer></script>
 
 
-Vi estas uzanta la duan version de la transliterumilo farita de mi. La unua versio estas disponebla ĝis nun per ĉi tiu [ligilo](https://tomasbm01.github.io/transliterumilo/).
+Vi estas uzanta la duan version de la transliterumilo farita de mi. Ĉi tiu nova versio inkludas tekstajn opciojn, karakterkontilon, butonojn por inversigi, forviŝi kaj kopii la tekston, aldone de inkluzivi novan interfacon. La plej bona plibonigo estas la preskaŭaŭtomata detektado de majuskloj.
+
+La unua versio estas disponebla per ĉi tiu [ligilo](https://tomasbm01.github.io/transliterumilo/).
