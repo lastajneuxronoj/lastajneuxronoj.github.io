@@ -1,0 +1,243 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Markdown LN injection",
+  "scopeName": "markdown-ln.injection",
+  "injectionSelector": "L:text.html.markdown",
+  "patterns": [
+    {
+      "match": "^(:::)(mermaid)\\b",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.block.begin.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "support.type.mermaid.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "^(:::)(note|warning|definition|tip|example|media)\\b",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.block.begin.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "keyword.other.admonition.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "^(:::)(tokipona)\\b",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.block.begin.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "support.type.tokipona.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "^(:::)(?=\\s*$)",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.block.end.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "name": "meta.embedded.inline.tokipona.lastaj-neuronoj.markdown",
+      "begin": "\\{\\{tp:\\s*",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.inline.begin.lastaj-neuronoj.markdown"
+        }
+      },
+      "end": "\\}\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.inline.end.lastaj-neuronoj.markdown"
+        }
+      },
+      "contentName": "string.unquoted.tokipona.lastaj-neuronoj.markdown"
+    },
+    {
+      "match": "(@fig:)([^\\s.,;:!?)}\\]]+)",
+      "captures": {
+        "1": {
+          "name": "entity.name.tag.figure.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "entity.name.reference.figure.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "(@tbl:)([^\\s.,;:!?)}\\]]+)",
+      "captures": {
+        "1": {
+          "name": "entity.name.tag.table.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "entity.name.reference.table.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "(@eq:)([^\\s.,;:!?)}\\]]+)",
+      "captures": {
+        "1": {
+          "name": "entity.name.tag.equation.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "entity.name.reference.equation.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "(@code:)([^\\s.,;:!?)}\\]]+)",
+      "captures": {
+        "1": {
+          "name": "entity.name.tag.code.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "entity.name.reference.code.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "(\\[bib:)([^\\]]+)(\\])",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.bibliography.begin.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "entity.name.reference.bibliography.lastaj-neuronoj.markdown"
+        },
+        "3": {
+          "name": "punctuation.definition.bibliography.end.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "(\\[)([^\\]]*)(\\])(\\(#cite:)([^)\\s]+)(\\))",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.link.begin.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "markup.underline.link.citation.lastaj-neuronoj.markdown"
+        },
+        "3": {
+          "name": "punctuation.definition.link.end.lastaj-neuronoj.markdown"
+        },
+        "4": {
+          "name": "entity.name.tag.citation.lastaj-neuronoj.markdown"
+        },
+        "5": {
+          "name": "entity.name.reference.citation.lastaj-neuronoj.markdown"
+        },
+        "6": {
+          "name": "punctuation.definition.link.target.end.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "match": "(#cite:)([^)\\s]+)",
+      "captures": {
+        "1": {
+          "name": "entity.name.tag.citation.lastaj-neuronoj.markdown"
+        },
+        "2": {
+          "name": "entity.name.reference.citation.lastaj-neuronoj.markdown"
+        }
+      }
+    },
+    {
+      "name": "meta.reference.lastaj-neuronoj.markdown",
+      "begin": "\\{(?=#(?:fig|tbl|eq|code|media):)",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.reference.begin.lastaj-neuronoj.markdown"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.reference.end.lastaj-neuronoj.markdown"
+        }
+      },
+      "patterns": [
+        {
+          "match": "(#fig:)([^\\s}]+(?:\\s+(?!title\\s*=)[^\\s}]+)*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.figure.lastaj-neuronoj.markdown"
+            },
+            "2": {
+              "name": "entity.name.reference.figure.lastaj-neuronoj.markdown"
+            }
+          }
+        },
+        {
+          "match": "(#tbl:)([^\\s}]+(?:\\s+(?!title\\s*=)[^\\s}]+)*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.table.lastaj-neuronoj.markdown"
+            },
+            "2": {
+              "name": "entity.name.reference.table.lastaj-neuronoj.markdown"
+            }
+          }
+        },
+        {
+          "match": "(#media:)([^\\s}]+(?:\\s+(?!title\\s*=)[^\\s}]+)*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.media.lastaj-neuronoj.markdown"
+            },
+            "2": {
+              "name": "entity.name.reference.media.lastaj-neuronoj.markdown"
+            }
+          }
+        },
+        {
+          "match": "(#eq:)([^\\s}]+(?:\\s+(?!title\\s*=)[^\\s}]+)*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.equation.lastaj-neuronoj.markdown"
+            },
+            "2": {
+              "name": "entity.name.reference.equation.lastaj-neuronoj.markdown"
+            }
+          }
+        },
+        {
+          "match": "(#code:)([^\\s}]+(?:\\s+(?!title\\s*=)[^\\s}]+)*)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.code.lastaj-neuronoj.markdown"
+            },
+            "2": {
+              "name": "entity.name.reference.code.lastaj-neuronoj.markdown"
+            }
+          }
+        },
+        {
+          "match": "\\b(title)(\\s*)(=)(\\s*)(\\\"(?:\\\\.|[^\\\"\\\\])*\\\")",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.title.lastaj-neuronoj.markdown"
+            },
+            "3": {
+              "name": "keyword.operator.assignment.lastaj-neuronoj.markdown"
+            },
+            "5": {
+              "name": "string.quoted.double.title.lastaj-neuronoj.markdown"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

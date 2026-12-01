@@ -1,0 +1,25 @@
+{
+  "name": "markdown-ln",
+  "displayName": "Markdown LN",
+  "description": "Syntax highlighting for Lastaj Neŭronoj references embedded in Markdown.",
+  "version": "0.1.0",
+  "publisher": "lastaj-neuronoj",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "markdown-ln.injection",
+        "path": "./syntaxes/markdown-ln.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ]
+      }
+    ]
+  }
+}

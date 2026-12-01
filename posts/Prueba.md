@@ -99,6 +99,9 @@ Esta es otra tabla
 Esto es una **nota** con [enlace a Google](https://google.com).
 :::
 
+:::media Plurmedio
+🎙️ Vi povas aŭskulti ĉi tiun blogaĵon kiel [podkastaĵon]().
+:::
 
 :::warning Alerta
 Este resultado debe interpretarse con precaución.
