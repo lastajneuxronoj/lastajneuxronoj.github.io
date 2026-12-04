@@ -19,7 +19,7 @@ Antaŭ iom da tempo mi ekvidis strangajn literojn sur pepoj el afabla tviterano.
 ![Starlingŝava alfabeto](https://lastajneuxronoj.wordpress.com/wp-content/uploads/2024/02/sxava_alfabeto.png?w=1024){#fig:starlingsxava title = "Jen la starlingŝava alfabeto"}
 
 - Ĝi ne uzas majusklojn. Nur ĝi uzas interpunkton (<span class="klav">·</span>) por marki nomojn.
-- Estas ŝablonoj, kiujn la karakteroj sekvas, kaj ankaŭ fonetika parsistemo.
+- Estas ŝablonoj, kiujn la karaktroj sekvas, kaj ankaŭ fonetika parsistemo.
 - Ĉiu starlingŝava litero havas Esperantlatinan ekvivalenton, kaj inverse.
 
 La helpdokumento inkludas sekcion, kiu instruas la logikon de la alfabeto; la sekcio estas preskaŭ egala je ĉi tiu afiŝo.

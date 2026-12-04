@@ -157,9 +157,9 @@
 
 		<div class="transliterumilo-enigo-agoj">
 			<span
-				id="transliterumilo-karakterkalkulo"
+				id="transliterumilo-karaktrokalkulo"
 				aria-live="polite"
-			>0 karakteroj</span>
+			>0 karaktroj</span>
 
 			<button
 				type="button"
@@ -312,7 +312,7 @@
 	const result = container.querySelector("#transliterumilo-rezulto");
 
 	const characterCount = container.querySelector(
-		"#transliterumilo-karakterkalkulo"
+		"#transliterumilo-karaktrokalkulo"
 	);
 
 	const clearButton = container.querySelector(
@@ -399,11 +399,11 @@
 	}
 
 	// Kalkuli la signojn de la originala teksto
-	function ĝisdatigiKarakterkalkulon() {
+	function ĝisdatigiKaraktrokalkulon() {
 		const count = Array.from(input.value).length;
 
 		characterCount.textContent =
-			`${count} ${count === 1 ? "karaktero" : "karakteroj"}`;
+			`${count} ${count === 1 ? "skribsigno" : "skribsignoj"}`;
 	}
 
 	// Forviŝi ambaŭ tekstokampojn
@@ -705,7 +705,7 @@
 	function ĝisdatigiTransliterumon() {
 		const teksto = input.value;
 
-		ĝisdatigiKarakterkalkulon();
+		ĝisdatigiKaraktrokalkulon();
 
 		copyButton.disabled = teksto.length === 0;
 
